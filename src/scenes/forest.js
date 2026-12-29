@@ -1,0 +1,11 @@
+import {WIDTH,HEIGHT,WORLD_WIDTH} from '../config.js';
+import {Controls} from '../input/controls.js';
+import {Player} from '../entities/player.js';
+export class Forest extends Phaser.Scene{
+ create(){this.cameras.main.setBackgroundColor('#b8d2bb');this.physics.world.setBounds(0,0,WORLD_WIDTH,900);this.cameras.main.setBounds(0,0,WORLD_WIDTH,HEIGHT);
+ const g=this.add.graphics();g.fillStyle(0x86ab95);for(let x=0;x<WORLD_WIDTH;x+=180){g.fillTriangle(x-100,410,x+40,120+(x%130),x+180,410);}g.fillStyle(0x527b62);for(let x=30;x<WORLD_WIDTH;x+=130){g.fillRect(x,180,18,290);g.fillEllipse(x+9,180,100,150);}
+ const t=this.make.graphics({add:false});t.fillStyle(0x302a31);t.fillRoundedRect(4,0,32,31,8);t.fillStyle(0xe4b99e);t.fillRect(12,9,22,20);t.fillStyle(0x292831);t.fillRect(8,30,26,22);t.fillStyle(0x55515b);t.fillRect(8,50,26,9);t.fillStyle(0xe4b99e);t.fillRect(10,59,9,15);t.fillRect(24,59,9,15);t.generateTexture('hero',40,76);t.clear();t.fillStyle(0x795b43);t.fillRect(0,0,32,32);t.fillStyle(0x64894d);t.fillRect(0,0,32,7);t.generateTexture('ground',32,32);t.clear();t.fillStyle(0xf6d77b);t.fillCircle(9,9,8);t.generateTexture('seed',18,18);t.destroy();
+ this.platforms=this.physics.add.staticGroup();const platform=(x,y,w,h)=>{const p=this.add.tileSprite(x+w/2,y+h/2,w,h,'ground');this.physics.add.existing(p,true);this.platforms.add(p);};for(const a of [[0,460,720,80],[810,460,680,80],[1580,460,1420,80],[350,365,160,24],[560,280,130,24],[1030,355,180,24],[1280,270,140,24],[1780,350,180,24],[2050,265,180,24],[2400,350,180,24]])platform(...a);
+ this.player=new Player(this,120,400);this.physics.add.collider(this.player.sprite,this.platforms);this.controls=new Controls(this);this.cameras.main.startFollow(this.player.sprite,true,.12,.12);this.items=this.physics.add.staticGroup();for(const [x,y] of [[420,335],[620,250],[920,425],[1110,325],[1350,240],[1870,320],[2140,235],[2490,320]])this.items.create(x,y,'seed');this.score=0;this.physics.add.overlap(this.player.sprite,this.items,(_,item)=>{item.destroy();this.score++;document.getElementById('score').textContent=this.score+'/8';});}
+ update(time){this.player.update(time,this.controls);const s=this.player.sprite;if(s.y>650)this.player.reset(120,400);s.x=Phaser.Math.Clamp(s.x,20,WORLD_WIDTH-20);}
+}
