@@ -30,3 +30,6 @@ User confirmed collection, inventory and rest. Lighting test completed, four-min
 0.6.0-alpha: по указанию пользователя ванная заменена кладовой. Планировка: спальня, прихожая, кухня, кладовая.
 
 0.6.0-alpha candidate: four rooms detailed, home checkpoint confirmed by user video, furniture actions implemented (idle rest/tea, light toggle, read-only chest). Awaiting phone test of furniture and final room art. Storage transfers and dedicated pose animations deferred.
+
+## 0.6.0-alpha
+Four-room home (bedroom, hall, kitchen, pantry), automatic home checkpoint, decorative animations, rest, tea, light switch and read-only chest. User confirmed rest and tea; home checkpoint previously verified on phone. CI passed. Dedicated poses, storage transfers and visual refinement deferred.
