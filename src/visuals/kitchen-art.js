@@ -22,6 +22,10 @@ export function kitchenArt(scene,g){
  for(const x of [1655,1870]){r(0x8a674a,x,385,6,75);r(0xa3825d,x,420,40,8);r(0x8a674a,x+32,428,6,32);}
  r(0x8a674a,1700,395,170,10);r(0xb18a61,1700,392,170,5);r(0x8a674a,1710,405,9,55);r(0x8a674a,1850,405,9,55);
  r(0x9baf88,1760,390,55,7);r(0xe6d7bd,1730,381,12,11);r(0xe6d7bd,1742,383,4,5);r(0xe6d7bd,1820,381,12,11);
+ // Grain, recessed shadows and table edge highlights.
+ for(let i=0;i<11;i++){const x=1706+i*14;r(0x62452f,x,399,9,1,.35);}
+ for(let x=1290;x<1540;x+=65){r(0x70573f,x+9,445,38,2,.22);r(0xffffff,x+11,402,1,38,.22);}
+ for(let i=0;i<5;i++){r(0xc7a779,1712,411+i*8,2,5,.45);r(0xc7a779,1852,411+i*8,2,5,.45);}
  // Shelved jars and warm hanging light.
  r(0x87694d,1850,300,120,6);
  for(let i=0;i<4;i++){const x=1860+i*25;r(0xb7c4a4,x,280,15,20,.85);r([0x78966b,0xc3a26b,0x9a6d55,0x91b6b3][i],x+2,288,11,10);r(0x806347,x-1,277,17,4);}
