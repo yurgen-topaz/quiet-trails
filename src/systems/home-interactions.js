@@ -5,17 +5,17 @@ export function nearbySpot(x){return SPOTS.find(s=>Math.abs(s.x-x)<65);}
 export function setupHomeInteractions(scene){
  const shade=scene.add.rectangle(0,0,1,1,0x28334b).setOrigin(0).setScrollFactor(0).setDepth(100).setAlpha(0);
  const hint=scene.add.text(0,0,'',{fontSize:'14px',color:'#fff1d2',backgroundColor:'#594b3d',padding:{x:6,y:3}}).setOrigin(.5).setDepth(101).setVisible(false);
- let resting=false,dark=false,noticeUntil=0;
+ let resting=false,dark=false;
  const message=document.getElementById('message');
  return {
- before(time,controls,player){if(!resting)return false;if(controls.held('left')||controls.held('right')||controls.jumpHeld()||controls.action()){resting=false;message.textContent='';return false;}player.sprite.setVelocityX(0);return true;},
+ before(time,controls,player){if(!resting)return false;const action=controls.action();if(controls.held('left')||controls.held('right')||controls.jumpHeld()||action){resting=false;message.textContent='';return false;}player.sprite.setVelocityX(0);return true;},
  update(time,s,grounded,action){
  const c=scene.cameras.main;shade.setPosition(c.width/2-c.width/(2*c.zoom),c.height/2-c.height/(2*c.zoom)).setSize(c.width/c.zoom,c.height/c.zoom);
  const spot=grounded?nearbySpot(s.x):undefined;
  hint.setVisible(!!spot&&!resting);if(spot)hint.setPosition(s.x,s.y-60).setText('✦ '+spot.hint);
  if(!action||!spot||resting)return;
  if(spot.id==='bed'||spot.id==='tea'){resting=true;s.setVelocityX(0);s.setTexture('hero-idle');message.textContent=(spot.id==='bed'?'Отдых на кровати':'Чаепитие')+' · ✦ или движение — продолжить';}
- if(spot.id==='lamp'){dark=!dark;shade.setAlpha(dark?.28:0);message.textContent=dark?'Приглушённый свет':'Свет включён';}
+ if(spot.id==='lamp'){dark=!dark;shade.setAlpha(dark ? 0.28 : 0);message.textContent=dark?'Приглушённый свет':'Свет включён';}
  if(spot.id==='chest'){const d=load();message.textContent=['Сундук · найдено семян: '+d.items.length,...Object.entries(counts(d)).map(([t,n])=>TYPES[t]+': '+n)].join(' · ');}
  }
  };
