@@ -1,3 +1,4 @@
+import {supported} from '../scenes/forest-layout.js';
 export function forestArt(scene,width){
  const far=scene.add.graphics().setScrollFactor(.25);
  far.fillStyle(0xdce6c8);far.fillCircle(760,95,52);
@@ -8,7 +9,7 @@ export function forestArt(scene,width){
  const random=(n)=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v);};
  const polygon=(c,p)=>{near.fillStyle(c);near.fillPoints(p.map(([x,y])=>({x,y})),true);};
  for(let x=45;x<width;x+=155){
- const h=180+x%95,y=460-h,w=18+Math.floor(random(x)*14);
+ const h=180+x%95,y=460-h,w=18+Math.floor(random(x)*14);if(!supported(x,w+4,w+19))continue;
  polygon(0x465747,[[x-w,460],[x-8,439],[x-5,y+20],[x+5,y],[x+w,y+8],[x+w-5,438],[x+w+15,460]]);
  polygon(0x6b6850,[[x,456],[x+4,y+12],[x+12,y+15],[x+8,430],[x+19,456]]);
  for(let j=0;j<14;j++){near.fillStyle(j%2?0x394e40:0x827658);near.fillRect(x+Math.floor(random(x+j)*w),y+25+j*(h-35)/14,2,8+Math.floor(random(j+x)*12));}
@@ -16,9 +17,9 @@ export function forestArt(scene,width){
  polygon(0x52634a,[[x+12,y+80],[x+56,y+20],[x+61,y+24],[x+20,y+95]]);
  for(let j=0;j<65;j++){const a=random(x+j*3)*6.283,b=Math.sqrt(random(x+j*7+1));const px=x+8+Math.cos(a)*b*76,py=y+Math.sin(a)*b*57;near.fillStyle([0x345843,0x42664e,0x527b50,0x668b55,0x829963][Math.floor(random(x+j*11)*5)]);near.fillRect(Math.floor(px/3)*3,Math.floor(py/3)*3,12+Math.floor(random(j+x)*18),9+Math.floor(random(j+x+1)*15));}
  }
- for(let x=65;x<width;x+=97){if((x>690&&x<840)||(x>1460&&x<1610))continue;const y=460;polygon(0x52635a,[[x-14,y],[x-10,y-12],[x+4,y-18],[x+16,y-9],[x+20,y]]);polygon(0x849083,[[x-10,y-12],[x+4,y-18],[x+12,y-11],[x-4,y-8]]);if(x%3===0){near.fillStyle(0xdac6a0);near.fillRect(x+25,y-9,3,9);near.fillStyle(0xa75e48);near.fillRect(x+20,y-13,13,5);near.fillStyle(0xe9d5a1);near.fillRect(x+24,y-12,2,2);}}
+ for(let x=65;x<width;x+=97){if(!supported(x,18,37))continue;const y=460;polygon(0x52635a,[[x-14,y],[x-10,y-12],[x+4,y-18],[x+16,y-9],[x+20,y]]);polygon(0x849083,[[x-10,y-12],[x+4,y-18],[x+12,y-11],[x-4,y-8]]);if(x%3===0){near.fillStyle(0xdac6a0);near.fillRect(x+25,y-9,3,9);near.fillStyle(0xa75e48);near.fillRect(x+20,y-13,13,5);near.fillStyle(0xe9d5a1);near.fillRect(x+24,y-12,2,2);}}
  const details=scene.add.graphics();
- for(let x=25;x<width;x+=47){if((x>700&&x<830)||(x>1470&&x<1600))continue;const h=5+x%9;details.fillStyle(0x567b49);details.fillRect(x,460-h,2,h);details.fillRect(x-3,462-h,2,4);if(x%3===0){details.fillStyle(0xe9d5a1);details.fillRect(x-2,457-h,6,3);details.fillStyle(0xd3a34f);details.fillRect(x,457-h,2,2);}}
+ for(let x=25;x<width;x+=47){if(!supported(x,4,4))continue;const h=5+x%9;details.fillStyle(0x567b49);details.fillRect(x,460-h,2,h);details.fillRect(x-3,462-h,2,4);if(x%3===0){details.fillStyle(0xe9d5a1);details.fillRect(x-2,457-h,6,3);details.fillStyle(0xd3a34f);details.fillRect(x,457-h,2,2);}}
 }
 export function groundTexture(g){
 g.clear();g.fillStyle(0x795b43);g.fillRect(0,0,32,32);
