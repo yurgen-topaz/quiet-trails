@@ -28,3 +28,5 @@ GitHub Pages включён, стартовая страница провере�
 User confirmed collection, inventory and rest. Lighting test completed, four-minute cycle restored. JavaScript checks passed. Persistence across reload not separately confirmed. Next: home interior 0.6.0-alpha.
 
 0.6.0-alpha: по указанию пользователя ванная заменена кладовой. Планировка: спальня, прихожая, кухня, кладовая.
+
+0.6.0-alpha candidate: four rooms detailed, home checkpoint confirmed by user video, furniture actions implemented (idle rest/tea, light toggle, read-only chest). Awaiting phone test of furniture and final room art. Storage transfers and dedicated pose animations deferred.
