@@ -26,3 +26,5 @@ GitHub Pages включён, стартовая страница провере�
 
 ## 0.5.0-alpha release
 User confirmed collection, inventory and rest. Lighting test completed, four-minute cycle restored. JavaScript checks passed. Persistence across reload not separately confirmed. Next: home interior 0.6.0-alpha.
+
+0.6.0-alpha: по указанию пользователя ванная заменена кладовой. Планировка: спальня, прихожая, кухня, кладовая.
