@@ -1,3 +1,4 @@
+import {bedroomArt} from './bedroom-art.js';
 export const HOME_WIDTH=2400;
 export const EXIT_X=1130;
 export function homeArt(scene){
@@ -9,10 +10,9 @@ export function homeArt(scene){
  for(let x=0;x<HOME_WIDTH;x+=64){rect(0x947453,x,460,62,7);rect(0x654b39,x,480,2,60);}
  for(const x of [760,1240,2000]){rect(0x705742,x-9,0,18,330);rect(0x94765a,x-16,318,32,12);}
  const window=(x,y,w,h)=>{rect(0x745a45,x-6,y-6,w+12,h+12);rect(0x91b6b3,x,y,w,h);rect(0xd0dfca,x+w/2-3,y,6,h);rect(0xd0dfca,x,y+h/2-3,w,6);rect(0x8c7157,x-12,y+h,w+24,8);};
- window(200,265,190,115);window(1640,255,190,115);
+ window(1640,255,190,115);
  // Furniture silhouettes are provisional; detailed art follows.
- rect(0x775541,80,410,220,50);rect(0xe5d9c2,80,395,220,23);rect(0x829783,135,394,165,25);
- rect(0x8b6a4e,530,275,145,185);rect(0xb69b77,538,283,62,168);rect(0xb69b77,605,283,62,168);
+ bedroomArt(scene,g);
  rect(0x745640,EXIT_X-38,320,76,140);rect(0xd6b36f,EXIT_X+24,389,6,6);
  rect(0x9b8060,1280,380,270,80);rect(0x66584a,1275,374,280,8);for(let x=1290;x<1540;x+=65)rect(0xd0b899,x,390,56,60);
  rect(0x8a674a,1700,395,170,10);rect(0x8a674a,1710,405,9,55);rect(0x8a674a,1850,405,9,55);
