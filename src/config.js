@@ -1,0 +1,2 @@
+export const WIDTH=960, HEIGHT=540, WORLD_WIDTH=3000;
+export const SPEED=260, JUMP= -520, GRAVITY=1100;
