@@ -25,3 +25,6 @@
 ## 0.5.0-alpha
 - Home and forest transitions; expanded forest; terrain-aware decorations; nine new finds and inventory; rest benches; four-minute lighting cycle.
 - JavaScript checks passed; user confirmed collection, inventory, rest and expanded forest. Lighting visually reviewed. Persistence across reload not separately confirmed.
+
+## 0.6.0-alpha
+Four-room home (bedroom, hall, kitchen, pantry), automatic home checkpoint, decorative animations, rest, tea, light switch and read-only chest. User confirmed rest and tea; home checkpoint previously verified on phone. CI passed. Dedicated poses, storage transfers and visual refinement deferred.
