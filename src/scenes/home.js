@@ -1,3 +1,4 @@
+import {animateHero} from '../visuals/hero-motion.js';
 import {setupHomeInteractions} from '../systems/home-interactions.js';
 import {HOME_WIDTH,EXIT_X,homeArt} from '../visuals/home-art.js';
 import {Controls} from '../input/controls.js';
@@ -14,5 +15,5 @@ export class Home extends Phaser.Scene{
  const resize=()=>this.cameras.main.setZoom(Math.max(this.scale.height/540*1.5,this.scale.width/w));resize();this.scale.on('resize',resize);this.events.once('shutdown',()=>this.scale.off('resize',resize));this.cameras.main.startFollow(this.player.sprite,true,.09,.12);
  const data=load();data.homeCheckpoint=true;const ok=save(data);document.getElementById('score').textContent=data.items.length+'/8';document.getElementById('message').textContent=ok?'Дом · точка сохранения активна · ✦ у двери — выйти в лес':'Дом · сохранение недоступно';
  }
- update(time,delta){if(this.interactions.before(time,this.controls,this.player)){this.interactions.update(time,this.player.sprite,true,false);return;}this.player.update(time,this.controls,delta);const s=this.player.sprite;s.x=Phaser.Math.Clamp(s.x,20,HOME_WIDTH-20);const grounded=s.body.blocked.down||s.body.touching.down;const key=!grounded?'hero-air':Math.abs(s.body.velocity.x)>20?(['hero-walk-a','hero-walk-c','hero-idle','hero-walk-b','hero-walk-d','hero-idle'][Math.floor(time/85)%6]):'hero-idle';if(s.texture.key!==key)s.setTexture(key);const action=this.controls.action();if(action&&Math.abs(s.x-EXIT_X)<90&&Math.abs(s.y-420)<90){this.scene.start('Forest',{fromHome:true});return;}this.interactions.update(time,s,grounded,action);}
+ update(time,delta){if(this.interactions.before(time,this.controls,this.player)){this.interactions.update(time,this.player.sprite,true,false);return;}this.player.update(time,this.controls,delta);const s=this.player.sprite;s.x=Phaser.Math.Clamp(s.x,20,HOME_WIDTH-20);const grounded=s.body.blocked.down||s.body.touching.down;animateHero(this.player,grounded,delta);const action=this.controls.action();if(action&&Math.abs(s.x-EXIT_X)<90&&Math.abs(s.y-420)<90){this.scene.start('Forest',{fromHome:true});return;}this.interactions.update(time,s,grounded,action);}
 }
