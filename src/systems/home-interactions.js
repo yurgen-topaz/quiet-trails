@@ -15,7 +15,7 @@ export function setupHomeInteractions(scene){
  const spot=grounded?nearbySpot(s.x):undefined;
  hint.setVisible(!!spot&&!resting);if(spot)hint.setPosition(s.x,s.y-60).setText('✦ '+spot.hint);
  if(!action||!spot||resting)return;
- if(spot.id==='bed'||spot.id==='tea'){resting=true;s.setVelocityX(0);s.setTexture('hero-idle');pose=showRest(scene,s,spot.id,spot.id==='bed'?190:1680,spot.id==='bed'?400:460);message.textContent=(spot.id==='bed'?'Отдых на кровати':'Чаепитие')+' · ✦ или движение — продолжить';}
+ if(spot.id==='bed'||spot.id==='tea'){resting=true;s.setVelocityX(0);s.setTexture('hero-idle');pose=showRest(scene,s,spot.id,spot.id==='bed'?150:1675,spot.id==='bed'?398:460);message.textContent=(spot.id==='bed'?'Отдых на кровати':'Чаепитие')+' · ✦ или движение — продолжить';}
  if(spot.id==='lamp'){dark=!dark;shade.setAlpha(dark ? 0.28 : 0);message.textContent=dark?'Приглушённый свет':'Свет включён';}
  if(spot.id==='chest'){const d=load();message.textContent=['Сундук · найдено семян: '+d.items.length,...Object.entries(counts(d)).map(([t,n])=>TYPES[t]+': '+n)].join(' · ');}
  }
