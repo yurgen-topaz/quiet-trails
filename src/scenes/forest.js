@@ -6,7 +6,7 @@ import {setupPause} from '../ui/pause.js';
 import {forestArt,groundTexture} from '../visuals/forest-art.js';
 import {heroArt} from '../visuals/hero-art.js';
 export class Forest extends Phaser.Scene{
- create(){this.cameras.main.setBackgroundColor('#b8d2bb');this.physics.world.setBounds(0,0,WORLD_WIDTH,900);this.cameras.main.setBounds(0,0,WORLD_WIDTH,HEIGHT);
+ create(){this.cameras.main.setBackgroundColor('#b8d2bb');this.physics.world.setBounds(0,0,WORLD_WIDTH,900);this.cameras.main.setBounds(0,0,WORLD_WIDTH,HEIGHT);const resizeCamera=()=>{this.cameras.main.setZoom(Math.max(this.scale.height/HEIGHT*1.5,this.scale.width/WORLD_WIDTH));};resizeCamera();this.scale.on('resize',resizeCamera);this.events.once('shutdown',()=>this.scale.off('resize',resizeCamera));
  forestArt(this,WORLD_WIDTH);heroArt(this);
  const t=this.make.graphics({add:false});t.fillStyle(0x302a31);t.fillRoundedRect(4,0,32,31,8);t.fillStyle(0xe4b99e);t.fillRect(12,9,22,20);t.fillStyle(0x292831);t.fillRect(8,30,26,22);t.fillStyle(0x55515b);t.fillRect(8,50,26,9);t.fillStyle(0xe4b99e);t.fillRect(10,59,9,15);t.fillRect(24,59,9,15);t.generateTexture('hero',40,76);groundTexture(t);t.clear();t.fillStyle(0xf6d77b);t.fillCircle(9,9,8);t.generateTexture('seed',18,18);t.destroy();
  this.platforms=this.physics.add.staticGroup();const platform=(x,y,w,h)=>{const p=this.add.tileSprite(x+w/2,y+h/2,w,h,'ground');this.physics.add.existing(p,true);this.platforms.add(p);};for(const a of [[0,460,720,80],[810,460,680,80],[1580,460,1420,80],[350,365,160,24],[560,280,130,24],[1030,355,180,24],[1280,270,140,24],[1780,350,180,24],[2050,265,180,24],[2400,350,180,24]])platform(...a);
