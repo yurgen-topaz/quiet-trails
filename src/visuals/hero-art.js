@@ -24,5 +24,5 @@ export function heroArt(scene){
  rect(0x42424a,22+arm,46,5,3);rect(skin,22+arm,49,5,6);rect(shade,22+arm,53,1,2);
  g.generateTexture(name,40,76);
  };
- frame('hero-idle',0);frame('hero-walk-a',5);frame('hero-walk-b',-5);frame('hero-walk-c',2);frame('hero-walk-d',-2);frame('hero-air',0,1);frame('hero-fall',0,2);g.destroy();
+ frame('hero-idle',0);frame('hero-walk-a',5);frame('hero-walk-b',-5);frame('hero-walk-c',2);frame('hero-walk-d',-2);frame('hero-walk-e',3);frame('hero-walk-f',-3);frame('hero-air',0,1);frame('hero-fall',0,2);g.destroy();
 }
