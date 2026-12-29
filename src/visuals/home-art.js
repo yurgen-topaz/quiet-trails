@@ -1,3 +1,4 @@
+import {utilityRoomsArt} from './utility-rooms-art.js';
 import {kitchenArt} from './kitchen-art.js';
 import {bedroomArt} from './bedroom-art.js';
 export const HOME_WIDTH=2400;
@@ -14,8 +15,7 @@ export function homeArt(scene){
  window(1640,255,190,115);
  // Furniture silhouettes are provisional; detailed art follows.
  bedroomArt(scene,g);
- rect(0x745640,EXIT_X-38,320,76,140);rect(0xd6b36f,EXIT_X+24,389,6,6);
  kitchenArt(scene,g);
- rect(0x795b43,2180,275,170,185);rect(0xa58a65,2188,283,154,169);for(const y of [325,380,435]){rect(0x694e39,2180,y,170,8);for(let x=2200;x<2330;x+=42){rect(0xb69b77,x,y-24,28,24);rect(0x806344,x,y-24,28,4);}}rect(0x98734e,2040,414,90,46);rect(0x715338,2036,410,98,8);
+ utilityRoomsArt(scene,g,EXIT_X);
  scene.add.text(EXIT_X,292,'В лес',{fontSize:'16px',color:'#47392c'}).setOrigin(.5);
 }
