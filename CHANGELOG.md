@@ -21,3 +21,7 @@
 - Адаптивный экран, увеличение камеры, компактные кнопки, полноэкранный режим.
 - Раздельные текстуры грунта и травы, уточненные процедурные спрайты и лес.
 - Добавлены CI и тесты сохранений; результаты CI еще не подтверждены.
+
+## 0.5.0-alpha
+- Home and forest transitions; expanded forest; terrain-aware decorations; nine new finds and inventory; rest benches; four-minute lighting cycle.
+- JavaScript checks passed; user confirmed collection, inventory, rest and expanded forest. Lighting visually reviewed. Persistence across reload not separately confirmed.
