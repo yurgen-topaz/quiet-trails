@@ -3,7 +3,7 @@ export const EXIT_X=1130;
 export function homeArt(scene){
  const g=scene.add.graphics();
  const rect=(c,x,y,w,h)=>{g.fillStyle(c);g.fillRect(x,y,w,h);};
- const rooms=[[0,760,0xd7c9b5,'Спальня'],[760,480,0xcbb89d,'Прихожая'],[1240,760,0xe0cfaf,'Кухня'],[2000,400,0xb7c9c2,'Ванная']];
+ const rooms=[[0,760,0xd7c9b5,'Спальня'],[760,480,0xcbb89d,'Прихожая'],[1240,760,0xe0cfaf,'Кухня'],[2000,400,0xc6b18f,'Кладовая']];
  for(const [x,w,c,name] of rooms){rect(c,x,0,w,460);rect(0x9a8065,x,445,w,15);scene.add.text(x+w/2,205,name,{fontSize:'18px',color:'#54483c'}).setOrigin(.5);}
  rect(0x795b43,0,460,HOME_WIDTH,80);
  for(let x=0;x<HOME_WIDTH;x+=64){rect(0x947453,x,460,62,7);rect(0x654b39,x,480,2,60);}
@@ -16,6 +16,6 @@ export function homeArt(scene){
  rect(0x745640,EXIT_X-38,320,76,140);rect(0xd6b36f,EXIT_X+24,389,6,6);
  rect(0x9b8060,1280,380,270,80);rect(0x66584a,1275,374,280,8);for(let x=1290;x<1540;x+=65)rect(0xd0b899,x,390,56,60);
  rect(0x8a674a,1700,395,170,10);rect(0x8a674a,1710,405,9,55);rect(0x8a674a,1850,405,9,55);
- rect(0x7d9692,2190,280,155,180);rect(0xb9d8d2,2197,287,141,162);rect(0x668681,2265,287,5,162);
+ rect(0x795b43,2180,275,170,185);rect(0xa58a65,2188,283,154,169);for(const y of [325,380,435]){rect(0x694e39,2180,y,170,8);for(let x=2200;x<2330;x+=42){rect(0xb69b77,x,y-24,28,24);rect(0x806344,x,y-24,28,4);}}rect(0x98734e,2040,414,90,46);rect(0x715338,2036,410,98,8);
  scene.add.text(EXIT_X,292,'В лес',{fontSize:'16px',color:'#47392c'}).setOrigin(.5);
 }
