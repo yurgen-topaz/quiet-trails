@@ -9,4 +9,14 @@ export function forestArt(scene,width){
  const details=scene.add.graphics();
  for(let x=25;x<width;x+=47){if((x>700&&x<830)||(x>1470&&x<1600))continue;const h=5+x%9;details.fillStyle(0x567b49);details.fillRect(x,460-h,2,h);details.fillRect(x-3,462-h,2,4);if(x%3===0){details.fillStyle(0xe9d5a1);details.fillRect(x-2,457-h,6,3);details.fillStyle(0xd3a34f);details.fillRect(x,457-h,2,2);}}
 }
-export function groundTexture(g){g.clear();g.fillStyle(0x795b43);g.fillRect(0,0,32,32);g.fillStyle(0x5b4638);for(let i=0;i<8;i++){g.fillRect((i*13)%30,10+(i*7)%21,3,2);}g.fillStyle(0x64894d);g.fillRect(0,0,32,7);g.fillStyle(0x91aa63);g.fillRect(0,0,32,3);for(let i=0;i<6;i++)g.fillRect(i*5,3,2,3);g.generateTexture('ground',32,32);}
+export function groundTexture(g){
+g.clear();g.fillStyle(0x795b43);g.fillRect(0,0,32,32);
+for(let i=0;i<15;i++){g.fillStyle(i%2?0x654b3a:0x92704e);g.fillRect((i*13)%30,(i*7)%30,2+i%4,2+i%3);}
+g.generateTexture('ground',32,32);
+g.clear();g.fillStyle(0x42633d);g.fillRect(0,0,32,8);g.fillStyle(0x77964e);g.fillRect(0,0,32,4);for(let i=0;i<8;i++){g.fillStyle(i%2?0x9ab45e:0x577a40);g.fillRect(i*4,0,3,3+i%5);}g.generateTexture('grass-top',32,8);
+}
+export function decoratePlatform(scene,x,y,w,h){
+scene.add.tileSprite(x+w/2,y+4,w,8,'grass-top');
+const g=scene.add.graphics();
+for(let i=14;i<w-10;i+=39){const px=x+i;const k=(px*17)%11;g.fillStyle(0x527747);g.fillRect(px,y-4-k%5,2,4+k%5);g.fillRect(px-3,y-3,3,2);if(k<3){g.fillStyle(0xe9d5a1);g.fillRect(px-2,y-8,6,3);g.fillStyle(0xd3a34f);g.fillRect(px,y-8,2,2);}}
+}
