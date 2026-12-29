@@ -1,2 +1,2 @@
 import {WIDTH,HEIGHT,GRAVITY} from './config.js';import {Forest} from './scenes/forest.js';
-new Phaser.Game({type:Phaser.AUTO,parent:'game',width:WIDTH,height:HEIGHT,pixelArt:true,scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},physics:{default:'arcade',arcade:{gravity:{y:GRAVITY},debug:false}},scene:[Forest]});
+new Phaser.Game({type:Phaser.AUTO,parent:'game',width:WIDTH,height:HEIGHT,pixelArt:true,scale:{mode:Phaser.Scale.RESIZE,autoCenter:Phaser.Scale.CENTER_BOTH},physics:{default:'arcade',arcade:{gravity:{y:GRAVITY},debug:false}},scene:[Forest]});
