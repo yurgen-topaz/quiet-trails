@@ -33,3 +33,6 @@ User confirmed collection, inventory and rest. Lighting test completed, four-min
 
 ## 0.6.0-alpha
 Four-room home (bedroom, hall, kitchen, pantry), automatic home checkpoint, decorative animations, rest, tea, light switch and read-only chest. User confirmed rest and tea; home checkpoint previously verified on phone. CI passed. Dedicated poses, storage transfers and visual refinement deferred.
+
+## 0.7.0-alpha candidate
+Implemented refined procedural character and rest sprites, distance-driven walk, interior and forest polish, four-minute colored daylight, fireflies, grass sway and three-minute forest weather. CI passed before final optimization. Phone verification pending for latest effects and regression checks. Art remains provisional; no final sprites or audio yet.
