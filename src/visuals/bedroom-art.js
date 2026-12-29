@@ -23,6 +23,11 @@ export function bedroomArt(scene,g){
  e(0xb79b80,375,455,150,10);r(0x8b684b,320,411,45,49);r(0xa88763,316,407,53,7);r(0xc7a67a,325,420,35,3);
  r(0x8b6a4e,341,384,4,23);e(0xf8d78a,343,374,48,48,.12);r(0xe7c58a,330,370,26,15);
  r(0xa16e50,414,430,23,30);for(let i=0;i<5;i++){r(0x52775c,424,398+i*5,3,32-i*5);e(0x73936a,414+i*5,405+i*4,15,7);}
+ // Wood grain and fabric highlights.
+ for(let i=0;i<14;i++){const x=85+i*15;r(0x4f392e,x,431+(i%3)*5,10,1,.28);r(0xd0a47a,x,426+(i%4)*4,8,1,.24);}
+ for(let i=0;i<12;i++){const x=148+i*12;r(0xc5cdb1,x,397,7,1,.5);r(0x526d61,x,412,7,1,.35);}
+ for(const x of [546,613])for(let i=0;i<10;i++)r(0x987653,x+3+(i*7)%32,302+i*13,1,8,.28);
+ r(0x785b45,454,307,46,35);r(0xe4d4b8,458,311,38,27);e(0x9cae89,477,324,20,15);r(0x718365,475,318,3,14);
  // Small animated fairy lights, no physics bodies.
  const bulbs=[];for(let i=0;i<12;i++){const x=190+i*19,y=243+Math.sin(i/11*Math.PI)*13;r(0x776b56,x,y-4,2,5);const glow=scene.add.circle(x,y,7,0xffd58b,.14);const bulb=scene.add.rectangle(x,y,3,5,0xffe6aa);bulbs.push(glow,bulb);}
  scene.tweens.add({targets:bulbs,alpha:{from:.55,to:1},duration:1800,yoyo:true,repeat:-1});
