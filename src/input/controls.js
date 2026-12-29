@@ -1,0 +1,5 @@
+export class Controls {
+ constructor(scene){this.keys=scene.input.keyboard.createCursorKeys();this.active=new Map();this.jumpQueued=false;this.handlers=[];for(const id of ['left','right','jump']){const el=document.getElementById(id);const down=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);this.active.set(e.pointerId,id);if(id==='jump')this.jumpQueued=true;};const up=e=>this.active.delete(e.pointerId);for(const [event,fn] of [['pointerdown',down],['pointerup',up],['pointercancel',up],['lostpointercapture',up]]){el.addEventListener(event,fn);this.handlers.push([el,event,fn]);}}this.clear=()=>{this.active.clear();this.jumpQueued=false;};window.addEventListener('blur',this.clear);scene.events.once('shutdown',()=>{for(const [el,event,fn] of this.handlers)el.removeEventListener(event,fn);window.removeEventListener('blur',this.clear);});}
+ held(id){return [...this.active.values()].includes(id)||!!this.keys[id]?.isDown;}
+ jump(){const queued=this.jumpQueued;this.jumpQueued=false;return queued||Phaser.Input.Keyboard.JustDown(this.keys.space)||Phaser.Input.Keyboard.JustDown(this.keys.up);}
+}
