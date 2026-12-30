@@ -11,12 +11,12 @@ export function setupWeather(scene){
  const a=rainIntensity(elapsed),c=scene.cameras.main,w=c.width/c.zoom,h=c.height/c.zoom,ox=(c.width-w)/2,oy=(c.height-h)/2;
  cloud.setPosition(ox,oy).setSize(w,h).setAlpha(a*.18);
  rain.clear();if(a<=0)return;
- rain.lineStyle(1,0xc5dce2,a*.45);rain.beginPath();
- const count=Math.min(100,Math.ceil(w*h/5000));
+ rain.lineStyle(2,0xe0f0ff,a*.75);rain.beginPath();
+ const count=Math.min(100,Math.ceil(w*h/2800));
  for(let i=0;i<count;i++){
  const y=((i*137.51+elapsed*.28)%(h+20))-10;
  const x=((i*83.73-y*.24)%(w+20)+(w+20))%(w+20)-10;
- rain.moveTo(ox+x,oy+y);rain.lineTo(ox+x-3,oy+y+11);
+ rain.moveTo(ox+x,oy+y);rain.lineTo(ox+x-3,oy+y+17);
  }
  rain.strokePath();
  };
