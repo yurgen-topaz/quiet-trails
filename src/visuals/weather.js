@@ -5,10 +5,12 @@ export function rainIntensity(ms){
 export function setupWeather(scene){
  const cloud=scene.add.rectangle(0,0,1,1,0x697b87).setOrigin(0).setScrollFactor(0).setDepth(98).setAlpha(0);
  const rain=scene.add.graphics().setScrollFactor(0).setDepth(102);
- let elapsed=0,frame=0;
+ let elapsed=0,frame=0,wasRaining=false;
  return delta=>{
- elapsed+=delta;frame+=delta;if(frame<50)return;frame=0;
+ elapsed+=delta;frame+=delta;if(frame<50)return;frame%=50;
  const a=rainIntensity(elapsed),c=scene.cameras.main,w=c.width/c.zoom,h=c.height/c.zoom,ox=(c.width-w)/2,oy=(c.height-h)/2;
+ if(a<=0&&!wasRaining)return;
+ wasRaining=a>0;
  cloud.setPosition(ox,oy).setSize(w,h).setAlpha(a*.18);
  rain.clear();if(a<=0)return;
  rain.lineStyle(2,0xe0f0ff,a*.75);rain.beginPath();
