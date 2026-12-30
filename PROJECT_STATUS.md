@@ -36,3 +36,6 @@ Four-room home (bedroom, hall, kitchen, pantry), automatic home checkpoint, deco
 
 ## 0.7.0-alpha candidate
 Implemented refined procedural character and rest sprites, distance-driven walk, interior and forest polish, four-minute colored daylight, fireflies, grass sway and three-minute forest weather. CI passed before final optimization. Phone verification pending for latest effects and regression checks. Art remains provisional; no final sprites or audio yet.
+
+## Stable 0.7.0-alpha
+Phone testing confirmed gameplay and atmospheric effects. CI run 92 passed. Normal cycles restored; crescent moon visual not yet confirmed. Next proposed milestone: exploration expansion.
