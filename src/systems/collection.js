@@ -1,8 +1,9 @@
-export const TYPES={mushroom:'Грибы',herb:'Травы',crystal:'Кристаллы',rare:'Редкие находки',glowcap:'Светящиеся грибы',moss:'Лунный мох',amethyst:'Аметисты',quartz:'Кварц'};
+export const TYPES={mushroom:'Грибы',herb:'Травы',crystal:'Кристаллы',rare:'Редкие находки',glowcap:'Светящиеся грибы',moss:'Лунный мох',amethyst:'Аметисты',quartz:'Кварц',secret:'Секретные находки'};
 const FOREST_FINDS=[['m1','mushroom',3180,425],['m2','mushroom',3700,335],['m3','mushroom',4650,425],['h1','herb',3280,335],['h2','herb',4000,425],['h3','herb',4550,335],['c1','crystal',3490,250],['c2','crystal',4350,250],['r1','rare',4750,425]];
 export const REGIONAL_FINDS={grove:[['g1','glowcap',300,425],['g2','glowcap',500,335],['g3','moss',720,250],['g4','moss',1250,425],['g5','glowcap',1980,335],['g6','moss',2750,325]],cave:[['v1','quartz',300,425],['v2','amethyst',500,335],['v3','quartz',720,250],['v4','amethyst',1540,270],['v5','quartz',1980,335],['v6','amethyst',2580,325]]};
 export const FINDS=FOREST_FINDS;
-const ALL_FINDS=[...FINDS,...Object.values(REGIONAL_FINDS).flat()];
+export const SECRET_FINDS={grove:['secret-grove','secret',2320,425],cave:['secret-cave','secret',2340,425]};
+const ALL_FINDS=[...FINDS,...Object.values(REGIONAL_FINDS).flat(),...Object.values(SECRET_FINDS)];
 export function cleanFinds(v){return Array.isArray(v)?[...new Set(v.filter(id=>ALL_FINDS.some(f=>f[0]===id)))]:[];}
 export function counts(data){return Object.fromEntries(Object.keys(TYPES).map(t=>[t,ALL_FINDS.filter(f=>f[1]===t&&data.finds.includes(f[0])).length]));}
 export function findArt(scene){const g=scene.make.graphics({add:false});for(const t of Object.keys(TYPES)){if(scene.textures.exists(t))continue;g.clear();if(t==='mushroom'||t==='glowcap'){g.fillStyle(0xe5cfaa);g.fillRect(8,9,5,10);g.fillStyle(t==='glowcap'?0x9be5bc:0xb65c48);g.fillEllipse(10,8,19,12);}else if(t==='herb'||t==='moss'){g.fillStyle(t==='moss'?0x94b9d1:0x397d4a);g.fillRect(9,3,3,16);g.fillEllipse(5,9,9,5);g.fillEllipse(15,5,9,5);}else{g.fillStyle(({crystal:0x71c8d8,amethyst:0xb18ce4,quartz:0xd9e9ef}[t]??0xe9bd58));g.fillPoints([{x:10,y:0},{x:19,y:8},{x:10,y:20},{x:1,y:8}],true);g.fillStyle(0xffffff,.65);g.fillRect(7,4,3,7);}g.generateTexture(t,20,20);}g.destroy();}
