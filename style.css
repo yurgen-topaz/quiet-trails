@@ -6,3 +6,5 @@
 #bagItems article:has(.chestActions){flex-wrap:wrap}#bagItems:has(.chestActions){grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.chestActions{display:flex;gap:4px;width:100%;flex-wrap:wrap}.chestActions button{padding:0 6px!important;height:28px!important;font-size:12px!important}.chestActions button:disabled{opacity:.35}#bagItems small{display:block;color:#a8c3ad}
 
 #bagItems:has(.recipe){grid-template-columns:1fr}#bagItems .recipe{justify-content:space-between}#bagItems .recipe button:disabled{opacity:.35}
+
+#bagItems article{min-width:0}#bagItems article>div{overflow-wrap:anywhere}#bagItems:has(.chestActions){gap:5px}#bagItems article:has(.chestActions){padding:6px;gap:4px}#bagTabs button{flex-shrink:0}#bagPanel section{box-sizing:border-box}
