@@ -53,3 +53,6 @@ Inventory, chest, garden, renewable crops, optional watering, cooking and dining
 
 ## 0.9.0-alpha — дополнительная полировка
 Улучшены переключение меню, прокрутка сундука, сброс управления, оформление сада, бабочки, светлячки, трава и освещение. Снижена частота обновления декоративных эффектов и проверки роста. CI run 202 passed before final recipe validation patch. Phone regression pending. Known limitations: procedural art, shared dining pose, separate scene clocks, finite wild cooking ingredients, 30-second test growth. No measured FPS improvement yet. Release tag/branch pending user verification.
+
+## 0.9.0-alpha — закрепление
+Пользователь подтвердил повторное открытие меню сидя. CI 206 passed. Основные механики проверены по сообщениям и видео; полный повторный тест сохранений на устройстве не подтверждён. Рост 30 секунд оставлен для прототипа. Следующий этап — проектирование 0.10.0-alpha.
