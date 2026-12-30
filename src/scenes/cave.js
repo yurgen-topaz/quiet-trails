@@ -1,3 +1,4 @@
+import {setupRegionalFinds} from '../systems/regional-finds.js';
 import {Player} from '../entities/player.js';
 import {Controls} from '../input/controls.js';
 import {animateHero} from '../visuals/hero-motion.js';
@@ -20,7 +21,7 @@ export class Cave extends Phaser.Scene{
  const platforms=this.physics.add.staticGroup();
  for(const [x,y,w,h] of [[0,460,W,80],[420,365,160,24],[650,280,140,24],[1050,355,190,24],[1450,300,180,24],[1900,365,170,24],[2180,280,150,24],[2500,355,180,24]]){
  const p=this.add.rectangle(x+w/2,y+h/2,w,h,0x48536b);this.physics.add.existing(p,true);platforms.add(p);this.add.rectangle(x+w/2,y+4,w,8,0x8493a5);}
- this.player=new Player(this,data.arrivalX??120,400);this.physics.add.collider(this.player.sprite,platforms);this.controls=new Controls(this);setupPause(this,this.controls);c.startFollow(this.player.sprite,true,.09,.12);
+ this.player=new Player(this,data.arrivalX??120,400);this.physics.add.collider(this.player.sprite,platforms);this.controls=new Controls(this);setupPause(this,this.controls);c.startFollow(this.player.sprite,true,.09,.12);setupRegionalFinds(this,'cave',this.player);
  this.add.text(20,375,'← Роща · ✦',{fontSize:'16px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(0,.5);
  this.add.text(1600,390,'Кристальная пещера',{fontSize:'20px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(.5);
  this.add.rectangle(CHECKPOINT_X,420,12,80,0x806044);this.add.rectangle(CHECKPOINT_X,390,50,24,0xe5cc98);this.add.text(CHECKPOINT_X,365,'Сохранение · ✦',{fontSize:'16px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:4,y:2}}).setOrigin(.5);
