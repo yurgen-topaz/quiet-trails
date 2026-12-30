@@ -39,3 +39,6 @@ Implemented refined procedural character and rest sprites, distance-driven walk,
 
 ## Stable 0.7.0-alpha
 Phone testing confirmed gameplay and atmospheric effects. CI run 92 passed. Normal cycles restored; crescent moon visual not yet confirmed. Next proposed milestone: exploration expansion.
+
+## 0.8.0-alpha — prototype expansion
+Current work is a technical prototype, not final game art or story. World topology module defines home, forest, grove and cave with bidirectional routes. New scenes and runtime transitions are pending. Future gameplay systems, narrative and final art will be designed separately.
