@@ -22,6 +22,7 @@ export class Grove extends Phaser.Scene{
  this.player=new Player(this,data.arrivalX??120,400);this.physics.add.collider(this.player.sprite,platforms);this.controls=new Controls(this);setupPause(this,this.controls);c.startFollow(this.player.sprite,true,.09,.12);
  this.add.text(20,375,'← Лес · ✦',{fontSize:'16px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(0,.5);
  this.add.text(1600,390,'Грибная роща',{fontSize:'20px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(.5);
+ this.add.text(W-30,375,'Пещера → · ✦',{fontSize:'16px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(1,.5);
  document.getElementById('score').textContent=load().items.length+'/8';document.getElementById('message').textContent='Грибная роща';
  }
  update(time,delta){this.player.update(time,this.controls,delta);const s=this.player.sprite;const grounded=s.body.blocked.down||s.body.touching.down;animateHero(this.player,grounded,delta);if(travel(this,'grove',s,this.controls.action(),grounded))return;s.x=Phaser.Math.Clamp(s.x,20,W-20);if(s.y>650)this.player.reset(120,400);}
