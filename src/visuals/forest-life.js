@@ -5,7 +5,7 @@ export function setupForestLife(scene,width){
  for(let x=45;x<width;x+=61)if(supported(x,8,8))plants.push(x);
  let elapsed=0,frame=0;
  return (delta,light)=>{
- elapsed+=delta;frame+=delta;if(frame<50)return;frame=0;
+ elapsed+=delta;frame+=delta;if(frame<50)return;frame%=50;
  const t=elapsed/1000,c=scene.cameras.main,v=c.worldView;
  g.clear();
  for(const x of plants){if(x<v.x-20||x>v.right+20)continue;
