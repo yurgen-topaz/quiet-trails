@@ -17,3 +17,7 @@ export const ROUTES=Object.freeze([
 ]);
 export function routeBetween(from,to){return ROUTES.find(r=>r.from===from&&r.to===to);}
 export function nearbyExit(location,x,radius=65){return ROUTES.find(r=>r.from===location&&Math.abs(r.exit-x)<radius);}
+
+// Directional junctions can share an exit coordinate; legacy callers retain first route.
+export const DIRECTIONS=Object.freeze({north:'Север',south:'Юг',east:'Восток',west:'Запад'});
+export function nearbyRoutes(location,x,radius=65,routes=ROUTES){return routes.filter(r=>r.from===location&&Math.abs(r.exit-x)<radius);}
