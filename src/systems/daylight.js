@@ -1,4 +1,4 @@
-export const DAY_LENGTH=20000;
+export const DAY_LENGTH=240000;
 const STOPS=[[0,0xffe6bd,0],[.18,0xffe6bd,0],[.32,0xd78b46,.24],[.48,0x24345f,.40],[.64,0x24345f,.40],[.80,0xf28d9b,.32],[.94,0xffe6bd,0],[1,0xffe6bd,0]];
 export function daylight(ms){
  const phase=((ms%DAY_LENGTH)+DAY_LENGTH)%DAY_LENGTH/DAY_LENGTH;
