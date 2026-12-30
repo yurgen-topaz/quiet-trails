@@ -28,3 +28,10 @@
 
 ## 0.6.0-alpha
 Four-room home (bedroom, hall, kitchen, pantry), automatic home checkpoint, decorative animations, rest, tea, light switch and read-only chest. User confirmed rest and tea; home checkpoint previously verified on phone. CI passed. Dedicated poses, storage transfers and visual refinement deferred.
+
+## 0.7.0-alpha — Живой мир
+- Refined hero, walking and rest poses; richer forest and home.
+- Colored daylight, crescent moon, fireflies, grass sway and rain.
+- Restored normal cycles (240s daylight, 180s weather).
+- Optimized home startup and inventory; improved rest labels.
+- Phone gameplay and atmospheric effects confirmed; crescent visual pending.
