@@ -12,3 +12,9 @@ test('new finds migrate and deduplicate',()=>{value=JSON.stringify({items:[2],ch
 test('home checkpoint survives reload',()=>{save({items:[2],checkpoint:true,finds:['m1'],homeCheckpoint:true,locationCheckpoint:null,storage:{},garden:[false,false,false,false],growth:[0,0,0,0],watered:[false,false,false,false],harvest:0,food:{},spent:{}});assert.deepEqual(load(),{items:[2],checkpoint:true,finds:['m1'],homeCheckpoint:true,locationCheckpoint:null,storage:{},garden:[false,false,false,false],growth:[0,0,0,0],watered:[false,false,false,false],harvest:0,food:{},spent:{}});});
 
 test('new location checkpoint survives reload',()=>{save({locationCheckpoint:'cave'});assert.equal(load().locationCheckpoint,'cave');});
+
+import {plant,water,harvest} from '../src/systems/gardening.js';
+import {carried,transfer} from '../src/systems/storage.js';
+import {cook,eat} from '../src/systems/cooking.js';
+test('full garden and kitchen lifecycle across reloads',()=>{save({items:[0,1],finds:['m1','m2']});let d=load();assert.ok(plant(d,0));assert.ok(plant(d,1));assert.ok(water(d,0));save(d);d=load();assert.equal(d.watered[0],true);assert.equal(carried(d).seed,0);for(let i=0;i<2;i++)assert.ok(harvest(d,i,d.growth[i]+30000));save(d);d=load();assert.equal(carried(d).seed,2);assert.equal(carried(d).crop,2);assert.ok(cook(d,'pie'));assert.ok(transfer(d,'pie','in'));save(d);d=load();assert.equal(carried(d).crop,0);assert.equal(eat(d,'pie'),false);assert.ok(transfer(d,'pie','out'));assert.ok(eat(d,'pie'));save(d);d=load();assert.equal(carried(d).pie,0);assert.equal(d.items.length,2);assert.equal(d.finds.length,2);assert.equal(carried(d).seed,2);});
+test('legacy planted beds migrate without resetting growth',()=>{save({items:[0,1],garden:[true,false,false,false]});const a=load();assert.ok(a.growth[0]>0);assert.equal(load().growth[0],a.growth[0]);});
