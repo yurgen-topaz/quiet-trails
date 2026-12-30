@@ -1,7 +1,7 @@
 import {supported} from '../scenes/forest-layout.js';
 export function forestArt(scene,width){
  const far=scene.add.graphics().setScrollFactor(.25);
- far.fillStyle(0xdce6c8);far.fillCircle(760,95,52);
+ scene.sun=scene.add.circle(760,95,52,0xffe6ae).setScrollFactor(.25).setDepth(-1);scene.moon=scene.add.circle(760,95,29,0xe1eaff).setScrollFactor(.25).setDepth(-1).setAlpha(0);
  for(let x=-100;x<width;x+=190){far.fillStyle(0x9dbba2);far.fillTriangle(x-100,460,x+60,95+(x%90),x+230,460);}
  const haze=scene.add.graphics().setScrollFactor(.38);
  for(let x=-80;x<width;x+=83){const h=150+Math.abs(x*13%110);haze.fillStyle(0x87a993,.65);haze.fillRect(x+12,460-h,7,h);haze.fillTriangle(x-30,460-h/3,x+15,460-h-35,x+60,460-h/3);}
