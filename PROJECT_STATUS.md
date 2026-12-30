@@ -42,3 +42,7 @@ Phone testing confirmed gameplay and atmospheric effects. CI run 92 passed. Norm
 
 ## 0.8.0-alpha — prototype expansion
 Current work is a technical prototype, not final game art or story. World topology module defines home, forest, grove and cave with bidirectional routes. New scenes and runtime transitions are pending. Future gameplay systems, narrative and final art will be designed separately.
+
+
+## 0.8.0-alpha — За горизонтом
+Грибная роща и кристальная пещера, двусторонние переходы, отдельные точки сохранения, 12 региональных находок и 2 секрета, природные платформы, места отдыха. Пользователь подтвердил отдых, секреты и восстановление позиции на телефоне. Графика прототипная; полноценные скрытые маршруты и художественная доработка отложены.
