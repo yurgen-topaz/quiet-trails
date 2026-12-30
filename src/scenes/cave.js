@@ -1,3 +1,4 @@
+import {naturalPlatform} from '../visuals/natural-platforms.js';
 import {setupSecret} from '../systems/secrets.js';
 import {setupRegionalFinds} from '../systems/regional-finds.js';
 import {Player} from '../entities/player.js';
@@ -21,7 +22,7 @@ export class Cave extends Phaser.Scene{
  for(let x=180;x<W-100;x+=230){const h=65+x%90;g.fillStyle(0x79cbe0,.12);g.fillCircle(x,430,h*.65);for(let i=0;i<3;i++){const px=x+i*19-19,top=460-h+i*14;g.fillStyle(i===1?0x9edce9:0x658bbd);g.fillPoints([{x:px-10,y:460},{x:px-12,y:top+18},{x:px,y:top},{x:px+12,y:top+18},{x:px+10,y:460}],true);g.fillStyle(0xc5efff,.65);g.fillTriangle(px,top,px+12,top+18,px,460);}}
  const platforms=this.physics.add.staticGroup();
  for(const [x,y,w,h] of [[0,460,W,80],[420,365,160,24],[650,280,140,24],[1050,355,190,24],[1450,300,180,24],[1900,365,170,24],[2180,280,150,24],[2500,355,180,24]]){
- const p=this.add.rectangle(x+w/2,y+h/2,w,h,0x48536b);this.physics.add.existing(p,true);platforms.add(p);this.add.rectangle(x+w/2,y+4,w,8,0x8493a5);}
+ const p=this.add.rectangle(x+w/2,y+h/2,w,h,0x48536b);this.physics.add.existing(p,true);platforms.add(p);if(y===460)this.add.rectangle(x+w/2,y+4,w,8,0x8493a5);else{p.setAlpha(0);naturalPlatform(this,'cave',x,y,w,h);}}
  this.player=new Player(this,data.arrivalX??120,400);this.physics.add.collider(this.player.sprite,platforms);this.controls=new Controls(this);setupPause(this,this.controls);c.startFollow(this.player.sprite,true,.09,.12);setupRegionalFinds(this,'cave',this.player);this.secret=setupSecret(this,'cave');
  this.add.text(20,375,'← Роща · ✦',{fontSize:'16px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(0,.5);
  this.add.text(1600,390,'Кристальная пещера',{fontSize:'20px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(.5);
