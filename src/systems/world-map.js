@@ -2,9 +2,12 @@ export const LOCATIONS=Object.freeze({
  home:{scene:'Home',name:'Дом',width:2400},
  forest:{scene:'Forest',name:'Лес',width:4800},
  grove:{scene:'Grove',name:'Грибная роща',width:3200},
- cave:{scene:'Cave',name:'Кристальная пещера',width:2800}
+ cave:{scene:'Cave',name:'Кристальная пещера',width:2800},
+ garden:{scene:'Garden',name:'Сад',width:1500}
 });
 export const ROUTES=Object.freeze([
+ {from:'home',to:'garden',exit:2330,spawn:120},
+ {from:'garden',to:'home',exit:55,spawn:2220},
  {from:'home',to:'forest',exit:1130,spawn:120},
  {from:'forest',to:'home',exit:55,spawn:1010},
  {from:'forest',to:'grove',exit:4750,spawn:120},
