@@ -46,3 +46,7 @@ Current work is a technical prototype, not final game art or story. World topolo
 
 ## 0.8.0-alpha — За горизонтом
 Грибная роща и кристальная пещера, двусторонние переходы, отдельные точки сохранения, 12 региональных находок и 2 секрета, природные платформы, места отдыха. Пользователь подтвердил отдых, секреты и восстановление позиции на телефоне. Графика прототипная; полноценные скрытые маршруты и художественная доработка отложены.
+
+
+### 0.9.0-alpha candidate
+Inventory, chest, garden, renewable crops, optional watering, cooking and dining implemented. Growth currently 30 seconds for testing. Save lifecycle regression added; final device checks pending. Food uses existing tea pose; art remains provisional.
