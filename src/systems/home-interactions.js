@@ -1,7 +1,7 @@
 import {showRest,endRest} from '../visuals/rest-art.js';
 import {load} from './save.js';
 import {counts,TYPES} from './collection.js';
-export const SPOTS=[{x:190,id:'bed',hint:'Отдохнуть'},{x:343,id:'lamp',hint:'Переключить свет'},{x:1780,id:'tea',hint:'Выпить чай'},{x:2085,id:'chest',hint:'Осмотреть сундук'}];
+export const SPOTS=[{x:190,id:'bed',hint:'Отдохнуть'},{x:343,id:'lamp',hint:'Переключить свет'},{x:1780,id:'tea',hint:'Выпить чай'},{x:2085,id:'chest',hint:'Открыть сундук'}];
 export function nearbySpot(x){return SPOTS.find(s=>Math.abs(s.x-x)<65);}
 export function setupHomeInteractions(scene){
  const shade=scene.add.rectangle(0,0,1,1,0x28334b).setOrigin(0).setScrollFactor(0).setDepth(100).setAlpha(0);
@@ -17,7 +17,7 @@ export function setupHomeInteractions(scene){
  if(!action||!spot||resting)return;
  if(spot.id==='bed'||spot.id==='tea'){resting=true;s.setVelocityX(0);s.setTexture('hero-idle');pose=showRest(scene,s,spot.id,spot.id==='bed'?150:1675,spot.id==='bed'?398:460);message.textContent=(spot.id==='bed'?'Отдых на кровати':'Чаепитие')+' · ✦ или движение — продолжить';}
  if(spot.id==='lamp'){dark=!dark;shade.setAlpha(dark ? 0.28 : 0);message.textContent=dark?'Приглушённый свет':'Свет включён';}
- if(spot.id==='chest'){const d=load();message.textContent=['Сундук · найдено семян: '+d.items.length,...Object.entries(counts(d)).map(([t,n])=>TYPES[t]+': '+n)].join(' · ');}
+ if(spot.id==='chest'){scene.openChest?.();}
  }
  };
 }
