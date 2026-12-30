@@ -1,5 +1,5 @@
 export function rainIntensity(ms){
- const t=(((ms*9)%180000)+180000)%180000;
+ const t=((ms%180000)+180000)%180000;
  return Math.max(0,Math.min(1,(t-45000)/12000,(105000-t)/12000));
 }
 export function setupWeather(scene){
