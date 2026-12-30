@@ -3,8 +3,9 @@ import {Controls} from '../input/controls.js';
 import {animateHero} from '../visuals/hero-motion.js';
 import {setupPause} from '../ui/pause.js';
 import {travel} from '../systems/travel.js';
-import {load} from '../systems/save.js';
+import {load,save} from '../systems/save.js';
 import {LOCATIONS} from '../systems/world-map.js';
+const CHECKPOINT_X=1750;
 const W=LOCATIONS.grove.width;
 export class Grove extends Phaser.Scene{
  constructor(){super('Grove');}
@@ -23,7 +24,8 @@ export class Grove extends Phaser.Scene{
  this.add.text(20,375,'← Лес · ✦',{fontSize:'16px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(0,.5);
  this.add.text(1600,390,'Грибная роща',{fontSize:'20px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(.5);
  this.add.text(W-30,375,'Пещера → · ✦',{fontSize:'16px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(1,.5);
+ this.add.rectangle(CHECKPOINT_X,420,12,80,0x806044);this.add.rectangle(CHECKPOINT_X,390,50,24,0xe5cc98);this.add.text(CHECKPOINT_X,365,'Сохранение · ✦',{fontSize:'16px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:4,y:2}}).setOrigin(.5);
  document.getElementById('score').textContent=load().items.length+'/8';document.getElementById('message').textContent='Грибная роща';
  }
- update(time,delta){this.player.update(time,this.controls,delta);const s=this.player.sprite;const grounded=s.body.blocked.down||s.body.touching.down;animateHero(this.player,grounded,delta);if(travel(this,'grove',s,this.controls.action(),grounded))return;s.x=Phaser.Math.Clamp(s.x,20,W-20);if(s.y>650)this.player.reset(120,400);}
+ update(time,delta){this.player.update(time,this.controls,delta);const s=this.player.sprite;const grounded=s.body.blocked.down||s.body.touching.down;animateHero(this.player,grounded,delta);const action=this.controls.action();if(travel(this,'grove',s,action,grounded))return;if(action&&grounded&&Math.abs(s.x-CHECKPOINT_X)<65){const d=load();d.locationCheckpoint='grove';d.homeCheckpoint=false;d.checkpoint=false;document.getElementById('message').textContent=save(d)?'Точка сохранения активирована':'Сохранение недоступно';}s.x=Phaser.Math.Clamp(s.x,20,W-20);if(s.y>650)this.player.reset(load().locationCheckpoint==='grove'?CHECKPOINT_X:120,400);}
 }
