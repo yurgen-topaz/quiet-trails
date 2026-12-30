@@ -1,3 +1,4 @@
+import {naturalPlatform} from '../visuals/natural-platforms.js';
 import {setupSecret} from '../systems/secrets.js';
 import {setupRegionalFinds} from '../systems/regional-finds.js';
 import {Player} from '../entities/player.js';
@@ -21,7 +22,7 @@ export class Grove extends Phaser.Scene{
  for(let x=180;x<W-100;x+=230){const h=65+x%90;g.fillStyle(0xd2b99a);g.fillRect(x-9,460-h,18,h);g.fillStyle(0x9b655c);g.fillEllipse(x,460-h,100,45);g.fillStyle(0xe4c6a5);for(let i=0;i<5;i++)g.fillCircle(x-35+i*17,450-h+(i%2)*8,4);}
  const platforms=this.physics.add.staticGroup();
  for(const [x,y,w,h] of [[0,460,W,80],[420,365,160,24],[650,280,140,24],[1050,355,190,24],[1450,300,180,24],[1900,365,170,24],[2180,280,150,24],[2650,355,180,24]]){
- const p=this.add.rectangle(x+w/2,y+h/2,w,h,0x765d51);this.physics.add.existing(p,true);platforms.add(p);this.add.rectangle(x+w/2,y+4,w,8,0x799456);}
+ const p=this.add.rectangle(x+w/2,y+h/2,w,h,0x765d51);this.physics.add.existing(p,true);platforms.add(p);if(y===460)this.add.rectangle(x+w/2,y+4,w,8,0x799456);else{p.setAlpha(0);naturalPlatform(this,'grove',x,y,w,h);}}
  this.player=new Player(this,data.arrivalX??120,400);this.physics.add.collider(this.player.sprite,platforms);this.controls=new Controls(this);setupPause(this,this.controls);c.startFollow(this.player.sprite,true,.09,.12);setupRegionalFinds(this,'grove',this.player);this.secret=setupSecret(this,'grove');
  this.add.text(20,375,'← Лес · ✦',{fontSize:'16px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(0,.5);
  this.add.text(1600,390,'Грибная роща',{fontSize:'20px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(.5);
