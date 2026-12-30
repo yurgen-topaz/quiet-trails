@@ -50,3 +50,6 @@ Current work is a technical prototype, not final game art or story. World topolo
 
 ### 0.9.0-alpha candidate
 Inventory, chest, garden, renewable crops, optional watering, cooking and dining implemented. Growth currently 30 seconds for testing. Save lifecycle regression added; final device checks pending. Food uses existing tea pose; art remains provisional.
+
+## 0.9.0-alpha — дополнительная полировка
+Улучшены переключение меню, прокрутка сундука, сброс управления, оформление сада, бабочки, светлячки, трава и освещение. Снижена частота обновления декоративных эффектов и проверки роста. CI run 202 passed before final recipe validation patch. Phone regression pending. Known limitations: procedural art, shared dining pose, separate scene clocks, finite wild cooking ingredients, 30-second test growth. No measured FPS improvement yet. Release tag/branch pending user verification.
