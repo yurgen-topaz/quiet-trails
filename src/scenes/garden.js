@@ -3,7 +3,9 @@ import {Controls} from '../input/controls.js';
 import {animateHero} from '../visuals/hero-motion.js';
 import {setupPause} from '../ui/pause.js';
 import {travel} from '../systems/travel.js';
-import {load} from '../systems/save.js';
+import {plant} from '../systems/gardening.js';
+import {carried} from '../systems/storage.js';
+import {load,save} from '../systems/save.js';
 import {LOCATIONS} from '../systems/world-map.js';
 const W=LOCATIONS.garden.width;
 export const BEDS=[360,580,800,1020];
@@ -22,8 +24,10 @@ export class Garden extends Phaser.Scene{
  g.fillStyle(0x6e8790);g.fillRect(1260,400,55,60);g.fillStyle(0x8dc3c9);g.fillEllipse(1287,400,55,14);g.fillStyle(0x435f68);g.fillRect(1257,415,61,5);
  this.add.text(1287,380,'Вода',{fontSize:'14px',color:'#405749'}).setOrigin(.5);
  this.add.text(25,375,'← Дом · ✦',{fontSize:'16px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}});
+ this.crops=this.add.graphics().setDepth(2);this.hint=this.add.text(0,0,'',{fontSize:'14px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:4,y:2}}).setOrigin(.5).setDepth(15).setVisible(false);this.garden=load();this.drawCrops();
  this.player=new Player(this,data.arrivalX??120,400);this.physics.add.collider(this.player.sprite,floor);this.controls=new Controls(this);setupPause(this,this.controls);c.startFollow(this.player.sprite,true,.09,.12);
  document.getElementById('score').textContent=load().items.length+'/8';document.getElementById('message').textContent='Сад возле дома';
  }
- update(time,delta){this.player.update(time,this.controls,delta);const s=this.player.sprite;const grounded=s.body.blocked.down||s.body.touching.down;animateHero(this.player,grounded,delta);if(travel(this,'garden',s,this.controls.action(),grounded))return;s.x=Phaser.Math.Clamp(s.x,20,W-20);}
+ drawCrops(){this.crops.clear();for(let i=0;i<BEDS.length;i++){if(!this.garden.garden[i])continue;const x=BEDS[i];this.crops.fillStyle(0x9ac36b);for(let j=-1;j<=1;j++){this.crops.fillRect(x+j*24,421,3,12);this.crops.fillEllipse(x+j*24-3,422,9,5);this.crops.fillEllipse(x+j*24+5,418,9,5);}}}
+ update(time,delta){this.player.update(time,this.controls,delta);const s=this.player.sprite;const grounded=s.body.blocked.down||s.body.touching.down;animateHero(this.player,grounded,delta);const action=this.controls.action();if(travel(this,'garden',s,action,grounded))return;const i=grounded?BEDS.findIndex(x=>Math.abs(x-s.x)<75):-1;this.hint.setVisible(i>=0);if(i>=0){this.hint.setPosition(s.x,s.y-65).setText(this.garden.garden[i]?'Семя посажено':'✦ Посадить семя');if(action){const d=load();if(plant(d,i)){if(save(d)){this.garden=d;this.drawCrops();document.getElementById('message').textContent='Семя посажено · осталось '+carried(d).seed;}else document.getElementById('message').textContent='Сохранение недоступно';}else document.getElementById('message').textContent=d.garden[i]?'Грядка уже занята':'Нет семян в инвентаре';}}s.x=Phaser.Math.Clamp(s.x,20,W-20);}
 }
