@@ -35,3 +35,7 @@ Four-room home (bedroom, hall, kitchen, pantry), automatic home checkpoint, deco
 - Restored normal cycles (240s daylight, 180s weather).
 - Optimized home startup and inventory; improved rest labels.
 - Phone gameplay and atmospheric effects confirmed; crescent visual pending.
+
+
+## 0.8.0-alpha — За горизонтом
+Грибная роща и кристальная пещера, двусторонние переходы, отдельные точки сохранения, 12 региональных находок и 2 секрета, природные платформы, места отдыха. Пользователь подтвердил отдых, секреты и восстановление позиции на телефоне. Графика прототипная; полноценные скрытые маршруты и художественная доработка отложены.
