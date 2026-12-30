@@ -1,3 +1,4 @@
+import {setupRegionalFinds} from '../systems/regional-finds.js';
 import {Player} from '../entities/player.js';
 import {Controls} from '../input/controls.js';
 import {animateHero} from '../visuals/hero-motion.js';
@@ -20,7 +21,7 @@ export class Grove extends Phaser.Scene{
  const platforms=this.physics.add.staticGroup();
  for(const [x,y,w,h] of [[0,460,W,80],[420,365,160,24],[650,280,140,24],[1050,355,190,24],[1450,300,180,24],[1900,365,170,24],[2180,280,150,24],[2650,355,180,24]]){
  const p=this.add.rectangle(x+w/2,y+h/2,w,h,0x765d51);this.physics.add.existing(p,true);platforms.add(p);this.add.rectangle(x+w/2,y+4,w,8,0x799456);}
- this.player=new Player(this,data.arrivalX??120,400);this.physics.add.collider(this.player.sprite,platforms);this.controls=new Controls(this);setupPause(this,this.controls);c.startFollow(this.player.sprite,true,.09,.12);
+ this.player=new Player(this,data.arrivalX??120,400);this.physics.add.collider(this.player.sprite,platforms);this.controls=new Controls(this);setupPause(this,this.controls);c.startFollow(this.player.sprite,true,.09,.12);setupRegionalFinds(this,'grove',this.player);
  this.add.text(20,375,'← Лес · ✦',{fontSize:'16px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(0,.5);
  this.add.text(1600,390,'Грибная роща',{fontSize:'20px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(.5);
  this.add.text(W-30,375,'Пещера → · ✦',{fontSize:'16px',color:'#fff1d2',backgroundColor:'#405749',padding:{x:5,y:3}}).setOrigin(1,.5);
