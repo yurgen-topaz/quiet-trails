@@ -10,6 +10,6 @@ export function daylight(ms){
 }
 export function setupDaylight(scene){
  const shade=scene.add.rectangle(0,0,1,1,0x26345e).setOrigin(0).setScrollFactor(0).setDepth(100).setAlpha(0);
- let elapsed=0;
- return delta=>{elapsed+=delta;const d=daylight(elapsed);const c=scene.cameras.main;shade.setPosition(c.width/2-c.width/(2*c.zoom),c.height/2-c.height/(2*c.zoom)).setSize(c.width/c.zoom,c.height/c.zoom).setFillStyle(d.color).setAlpha(d.darkness);const night=Math.max(0,Math.min(1,(d.phase-.35)/.13,(.83-d.phase)/.13));scene.sun?.setAlpha(1-night);scene.moon?.setAlpha(night);return d;};
+ let elapsed=0,frame=50,last=daylight(0),lastW=0,lastH=0,lastZoom=0;
+ return delta=>{elapsed+=delta;frame+=delta;const c=scene.cameras.main;const resized=c.width!==lastW||c.height!==lastH||c.zoom!==lastZoom;if(frame<50&&!resized)return last;frame%=50;const d=last=daylight(elapsed);if(resized){lastW=c.width;lastH=c.height;lastZoom=c.zoom;shade.setPosition(c.width/2-c.width/(2*c.zoom),c.height/2-c.height/(2*c.zoom)).setSize(c.width/c.zoom,c.height/c.zoom);}shade.setFillStyle(d.color).setAlpha(d.darkness);const night=Math.max(0,Math.min(1,(d.phase-.35)/.13,(.83-d.phase)/.13));scene.sun?.setAlpha(1-night);scene.moon?.setAlpha(night);return d;};
 }
