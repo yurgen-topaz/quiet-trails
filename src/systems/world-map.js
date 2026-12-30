@@ -21,3 +21,6 @@ export function nearbyExit(location,x,radius=65){return ROUTES.find(r=>r.from===
 // Directional junctions can share an exit coordinate; legacy callers retain first route.
 export const DIRECTIONS=Object.freeze({north:'Север',south:'Юг',east:'Восток',west:'Запад'});
 export function nearbyRoutes(location,x,radius=65,routes=ROUTES){return routes.filter(r=>r.from===location&&Math.abs(r.exit-x)<radius);}
+
+export const JUNCTIONS=[{location:'forest',x:2700,paths:[{direction:'west',label:'Дом',to:'home',spawn:1010},{direction:'east',label:'Грибная роща',to:'grove',spawn:120},{direction:'north',label:'Древние руины',locked:true},{direction:'south',label:'Лесное озеро',locked:true}]}];
+export function nearbyJunction(location,x,radius=85){return JUNCTIONS.find(j=>j.location===location&&Math.abs(j.x-x)<radius);}
