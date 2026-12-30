@@ -17,8 +17,8 @@ export function setupForestLife(scene,width){
  const base=40+i*85;if(base<v.x-45||base>v.right+45)continue;
  const x=base+Math.sin(t*.7+i*2.1)*25,y=345+Math.sin(i*3.7)*65+Math.cos(t*.9+i)*16;
  const a=night*(.35+.65*(.5+.5*Math.sin(t*2+i*1.9)));
- g.fillStyle(0xffdf83,a*.15);g.fillCircle(x,y,6);
- g.fillStyle(0xffe9a1,a);g.fillRect(Math.round(x),Math.round(y),2,2);
+ g.fillStyle(0xffdf83,a*.32);g.fillCircle(x,y,8);
+ g.fillStyle(0xffe9a1,a);g.fillRect(Math.round(x),Math.round(y),4,4);
  }
  };
 }
